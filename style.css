@@ -1,0 +1,227 @@
+html, body {
+  margin: 0%;
+  height: 100%;
+  width: 100%;
+  font-family: sans-serif;
+  background-color: #04041b;
+  user-select: none;
+  overflow: hidden;
+}
+#top-bar {
+  width: 100%;
+  height: 10%;
+  color: #fff; 
+  text-align: center; 
+  margin: 0%;
+}
+#top-bar #title {
+  margin: 0;
+  padding-top: 4px;
+}
+#top-bar #status {
+  margin: 0;
+  padding-bottom: 4px;
+}
+#main-page {
+  width: 100%;
+  height: 90%;
+  position: relative;
+}
+#main-page .contained {
+  position: absolute;
+}
+#main-page #map {
+  height: 100%;
+  width: 100%;
+}
+#main-page #timeline-bar {
+  height: 32px;
+  width: calc(100% - 250px);
+  left: 200px;
+  bottom: 20px;
+  opacity: 0.8;
+  background: none;
+  transition: width 0.3s ease-in-out; /* animate opacity and position changes */
+}
+#main-page #timeline-bar #h-bar {
+  height: 4px;
+  width: 98%;
+  margin-left: 1%;
+  margin-top: 14px;
+  margin-bottom: 14px;
+  border-radius: 4px;
+  position: absolute;
+  background: #04041b;
+}
+#main-page #timeline-bar #month-container {
+  width: 100%;
+  height: 100%;
+  position: absolute;
+  text-align: justify;
+  -ms-text-justify: distribute-all-lines;
+  text-justify: distribute-all-lines;
+}
+.month {
+  width: 48px;
+  height: 24px;
+  border-style: solid;
+  border-width: 4px;
+  border-color: #04041b;
+  border-radius: 26px;
+  display: inline-block;
+  *display: inline;
+  background-color: #04041b;
+  transition: background-color 0.2s ease-in-out
+}
+.month:hover {
+  cursor: pointer
+}
+.stretch {
+  width: 98%;
+  display: inline-block;
+  font-size: 0;
+  line-height: 0
+}
+
+#main-page #layers-box {
+  height: fit-content;
+  width: 200px;
+  bottom: 15px;
+  opacity: 0.8;
+}
+.white-txt {
+  color: #fff;
+}
+.layer {
+  height: 24px;
+  width: fit-content;
+  border-style: solid;
+  border-width: 4px;
+  border-color: #04041b;
+  border-radius: 25px;
+  background: #04041b;
+  margin: 5px;
+  padding: 4px 15px;
+  transition: background-color 0.2s ease-in-out
+}
+.active {
+  background-color: #3399CC;
+  transition: background-color 0.2s ease-in-out
+}
+.layer:hover {
+  cursor: pointer
+}
+.layer.flat {
+  position: absolute;
+  left: 120px;
+  bottom: 4px;
+  width: 24px;
+  padding: 0;
+}
+.changed {
+  background-color: green;
+}
+
+.centered-text {
+  position: relative;
+  transform: translateY(-50%);
+  text-align: center;
+  height: 100%; /* set a fixed height for the container */
+}
+.centered-text p {
+  margin: 0; /* remove default margin from <p> tag */
+}
+#main-page #side-bar {
+  position: fixed;
+  right: -300px; /* starting position of sidebar */
+  width: 300px;
+  height: 100%;
+  background-color: #04041b;
+  opacity: 0;
+  transition: opacity 0.3s ease-in-out, right 0.3s ease-in-out; /* animate opacity and position changes */
+}
+#main-page #side-bar #close-side-bar {
+  position: absolute;
+  right: 0px;
+  top: 0px;
+  width: 48px;
+  height: 48px;
+  background-color: transparent;
+  border-radius: 50%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  cursor: pointer;
+  /*turn off button outline and effects when click*/
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  appearance: none;
+  border: none;
+  outline: none;
+  -webkit-tap-highlight-color: transparent;
+
+}
+#main-page #side-bar #side-title {
+  margin: 10px;
+  text-align: center;
+  font-size: x-large;
+  font-weight: bold;
+  color: #fff;
+}
+#main-page #side-bar #side-content {
+  margin: 10px;
+  font-size: medium;
+  color: #fff;
+}
+#main-page #side-bar #side-content .thin-line {
+  width: 100%;
+  height: 1px;
+  background-color: #ccc;
+  margin: 10px 0px;
+}
+
+#gradient {
+  display: block;
+  width: 20px;
+  height: 200px;
+  position: absolute;
+  top: 60px;
+  left: 10px;
+  opacity: 0.5;
+  outline: black solid 2px;
+}
+
+#gradient-txt-top {
+  display: block;
+  position: absolute;
+  top: 42px;
+  left: 30px;
+  padding-top: 2px;
+  padding-bottom: 2px;
+  padding-right: 5px;
+  padding-left: 5px;
+  border-top-right-radius: 5px;
+  border-bottom-right-radius: 5px;
+  opacity: 0.5;
+  background: black;
+}
+
+#gradient-txt-bot {
+  display: block;
+  position: absolute;
+  top: 223.5px;
+  left: 30px;
+  padding-top: 2px;
+  padding-bottom: 2px;
+  padding-right: 5px;
+  padding-left: 5px;
+  border-top-right-radius: 5px;
+  border-bottom-right-radius: 5px;
+  opacity: 0.5;
+  background: black;
+}
+
+#gradient-container {
+  font-family: sans-serif;
+}
