@@ -34,3 +34,13 @@ That version is frozen at the git tag `uni-original`.
 2. **`npm start` now runs everything** (`scripts/start.mjs`): it starts the API (port 3000) and
    the map (port 5173) together, and stops both together. Before, it only started the map.
 3. **README**: corrected the setup steps, which mentioned a `server.js` that isn't in the repo.
+
+## 31 December 2026: sidebar fixes (`main.js`)
+
+Both bugs were in the original version.
+
+1. **Clicking a postcode did nothing**: the code resized the month timeline bar, which is
+   commented out in `index.html`, so it crashed before opening the sidebar. It now skips that
+   step when the bar isn't on the page.
+2. **Sidebar could show another district's scores**: if the mouse moved while the scores were
+   loading, it used the district under the mouse. It now always uses the one that was clicked.

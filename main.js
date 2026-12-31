@@ -741,15 +741,19 @@ map.on('singleclick', function (e) {
 function showSidebar() {
   document.getElementById('side-title').innerHTML =
     'Postcode: ' + selected.values_.Name;
-  timeline.style.width = 'calc(100% - 550px)';
+  if (timeline) {
+    timeline.style.width = 'calc(100% - 550px)';
+  }
   sidebar.style.right = '0px';
   sidebar.style.opacity = '0.8';
 
-  fetchData();
+  fetchData(selected.values_.Name);
 }
 
 export function hideSidebar() {
-  timeline.style.width = 'calc(100% - 250px)';
+  if (timeline) {
+    timeline.style.width = 'calc(100% - 250px)';
+  }
   sidebar.style.right = '-300px';
   sidebar.style.opacity = '0';
 }
@@ -810,12 +814,11 @@ input.addEventListener('change', function (e) {
 const closeSideBar = document.getElementById('close-side-bar');
 closeSideBar.addEventListener('click', hideSidebar);
 
-function fetchData() {
+function fetchData(postcode) {
   /* Fetching livability data from back-end server in show_data.js */
   fetch('http://localhost:3000/all/')
     .then((response) => response.json())
     .then((scoresResp) => {
-      const postcode = selected.values_.Name;
       const scores = scoresResp[postcode];
 
       if (scores) {
