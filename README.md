@@ -2,7 +2,9 @@
 
 London's wealthiest 10% hold 273 times more than the poorest 10%. This project makes that inequality visible. It combines crime, transport, air pollution, and education data into a single normalised score per postcode district, then renders it on an interactive choropleth map anyone can explore.
 
-The Livability Index (LI) was built as my BSc Computer Science dissertation at the University of Exeter (2022/23). The website wass live at livability-index.com for a few months after my thesis was submitted.
+The Livability Index (LI) was built as my BSc Computer Science dissertation at the University of Exeter (2022/23). The website was live for a few months after my thesis was submitted, but is no longer hosted. You can run it yourself by following the [installation steps](#installation).
+
+> **Note:** The dissertation links to `livability-index.com`. I no longer own that domain. Someone else registered it in October 2026, so anything that appears there has nothing to do with me or this project.
 
 ## Why Build This?
 
@@ -15,7 +17,7 @@ Different questions produce different answers. The LI asks: *how good is the inf
 - **Composite statistical index** inspired by the UN Human Development Index (HDI). Four factors normalised via min-max scaling, weighted by real-world impact, and aggregated into a single 0-1 score per postcode.
 - **Interactive choropleth map** built with OpenLayers. Colour-coded postcodes from red (low) through green to purple (high). Click any postcode for a full score breakdown and ranking.
 - **Layer switching** to view each factor individually (crime, transport, air pollution, education) on the same map.
-- **Full-stack deployment** with a Node.js REST API serving a SQLite database, hosted on a DigitalOcean VPS.
+- **Full-stack deployment** with a Node.js REST API serving a SQLite database, originally hosted on a DigitalOcean VPS.
 - **Dark/light mode** that respects browser defaults, with smooth toggle animation.
 
 ## Pipeline Architecture
@@ -46,7 +48,7 @@ Ofsted (schools)   ─┘                         ▼
                                   (REST/HTTP)    (choropleth map)
                                               │
                                               ▼
-                                   livability-index.com
+                                    Website (local)
 ```
 
 ## Factor Weightings
@@ -83,7 +85,7 @@ For crime and air pollution, lower values are better (inverted in the formula). 
 | **Frontend** | JavaScript (82.5%), HTML, CSS, OpenLayers, Vite |
 | **Backend** | Node.js, SQLite, REST API |
 | **Data processing** | postcodes.io API (geocoding), custom JS scripts |
-| **Infrastructure** | DigitalOcean VPS, Ubuntu 20.04, GoDaddy domain |
+| **Infrastructure** | Originally a DigitalOcean VPS running Ubuntu 20.04 (no longer hosted) |
 
 ## Installation
 

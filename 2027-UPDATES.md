@@ -50,3 +50,8 @@ Both bugs were in the original version.
 - Uncommented the JAN to DEC bar, so the page matches the dissertation screenshots
   (Figures 5.3 and 5.4). It is only visual: picking a month highlights it but doesn't change
   the map, because there are no monthly scores behind it.
+
+## 31 December 2026: old domain (`README.md`)
+
+- The README now says the site is no longer hosted, and warns that `livability-index.com` (linked
+  in the dissertation) was registered by someone else on 20 October 2026.
