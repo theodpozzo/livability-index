@@ -44,3 +44,9 @@ Both bugs were in the original version.
    step when the bar isn't on the page.
 2. **Sidebar could show another district's scores**: if the mouse moved while the scores were
    loading, it used the district under the mouse. It now always uses the one that was clicked.
+
+## 31 December 2026: month timeline restored (`index.html`)
+
+- Uncommented the JAN to DEC bar, so the page matches the dissertation screenshots
+  (Figures 5.3 and 5.4). It is only visual: picking a month highlights it but doesn't change
+  the map, because there are no monthly scores behind it.
