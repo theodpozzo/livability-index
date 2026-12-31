@@ -23,7 +23,7 @@
   "scripts": {
     "lint": "eslint main.js examples",
     "test": "npm run lint",
-    "start": "vite serve",
+    "start": "node scripts/start.mjs",
     "build": "vite build"
   },
   "devDependencies": {

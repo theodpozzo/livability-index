@@ -664,7 +664,8 @@ cookieStore.addEventListener('change', (event) => {
   }
 });
 
-document.addEventListener('load', (evemt) => {
+/* Colour the map as soon as the postcode districts have loaded */
+vector.getSource().on('featuresloadend', () => {
   const index = getCookie('index');
   if (index == '0') {
     getLivability();

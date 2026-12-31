@@ -100,19 +100,15 @@ cd livability-index
 npm install
 ```
 
-3. **Start the API server:**
+3. **Start the app:**
 
 ```bash
-node server.js
+npm start
 ```
 
-4. **Run the frontend (dev mode):**
+This runs the API server (port 3000) and the map (port 5173) together. Open `http://localhost:5173`, and press Ctrl+C to stop both.
 
-```bash
-npx vite
-```
-
-The app serves at `http://localhost:5173` by default.
+To run them separately, use `node scripts/show_data.js` and `npx vite` in two terminals.
 
 ## Repository Structure
 
@@ -121,11 +117,10 @@ livability-index/
 ├── data/              # Raw and cleaned CSVs for each factor
 ├── databases/         # livability.db (final SQLite database)
 ├── db-code/           # Scripts for building and populating the database
-├── scripts/           # Data cleaning and geocoding scripts
+├── scripts/           # API server (show_data.js), start script, data cleaning and geocoding
 ├── index.html         # Main entry point
 ├── style.css          # Light mode styles
 ├── dark-mode.css      # Dark mode overrides
-├── server.js          # Node.js API backend
 ├── vite.config.mjs    # Vite build configuration
 └── package.json
 ```

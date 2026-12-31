@@ -25,3 +25,12 @@ That version is frozen at the git tag `uni-original`.
 - `npm run lint` fails: there is no `examples` folder, and ESLint can't parse `main.js`.
 - `index.html` loads OpenLayers from a CDN and a local jQuery, which `npm audit` doesn't check.
 - `node_modules` is committed to git.
+
+## 31 December 2026: startup fixes
+
+1. **Map was grey until a button was clicked** (`main.js`): the colouring code waited for a
+   `load` event on `document`, which browsers never fire there. It now runs when the postcode
+   districts finish loading. This bug was in the original version.
+2. **`npm start` now runs everything** (`scripts/start.mjs`): it starts the API (port 3000) and
+   the map (port 5173) together, and stops both together. Before, it only started the map.
+3. **README**: corrected the setup steps, which mentioned a `server.js` that isn't in the repo.
