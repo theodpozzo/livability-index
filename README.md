@@ -126,7 +126,7 @@ livability-index/
 ├── style.css          # Light mode styles
 ├── dark-mode.css      # Dark mode overrides
 ├── server.js          # Node.js API backend
-├── vite.config.js     # Vite build configuration
+├── vite.config.mjs    # Vite build configuration
 └── package.json
 ```
 
