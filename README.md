@@ -1,16 +1,16 @@
-# 🗺️ How Livable Is London?
+# How Livable Is London?
 
 London's wealthiest 10% hold 273 times more than the poorest 10%. This project makes that inequality visible. It combines crime, transport, air pollution, and education data into a single normalised score per postcode district, then renders it on an interactive choropleth map anyone can explore.
 
 The Livability Index (LI) was built as my BSc Computer Science dissertation at the University of Exeter (2022/23). The website wass live at livability-index.com for a few months after my thesis was submitted.
 
-## 🧠 Why Build This?
+## Why Build This?
 
 The UK government's [Indices of Deprivation](https://www.gov.uk/government/statistics/english-indices-of-deprivation-2019) weights income and employment at 45% of its total score. That skews results heavily toward wealth metrics. Parts of East London that the IoD flags as "most deprived 10% nationally" rank #10 out of 106 on the Livability Index, because they have strong transport links and low crime relative to their surroundings.
 
 Different questions produce different answers. The LI asks: *how good is the infrastructure, safety, environment, and education here?* Not: *how rich are the people?*
 
-## ✨ Features
+## Features
 
 - **Composite statistical index** inspired by the UN Human Development Index (HDI). Four factors normalised via min-max scaling, weighted by real-world impact, and aggregated into a single 0-1 score per postcode.
 - **Interactive choropleth map** built with OpenLayers. Colour-coded postcodes from red (low) through green to purple (high). Click any postcode for a full score breakdown and ranking.
@@ -18,7 +18,7 @@ Different questions produce different answers. The LI asks: *how good is the inf
 - **Full-stack deployment** with a Node.js REST API serving a SQLite database, hosted on a DigitalOcean VPS.
 - **Dark/light mode** that respects browser defaults, with smooth toggle animation.
 
-## 📐 Pipeline Architecture
+## Pipeline Architecture
 
 ```
 Police UK (crime)  ─┐
@@ -49,7 +49,7 @@ Ofsted (schools)   ─┘                         ▼
                                    livability-index.com
 ```
 
-## ⚖️ Factor Weightings
+## Factor Weightings
 
 | Factor | Weight | Rationale |
 |--------|--------|-----------|
@@ -60,7 +60,7 @@ Ofsted (schools)   ─┘                         ▼
 
 A [University of St Andrews study](https://www.gov.uk/government/statistics/english-indices-of-deprivation-2019) on the IoD showed that adjusting weights produces only marginal changes in overall scores, which gave confidence in these approximate weightings.
 
-## 📊 Key Results
+## Key Results
 
 | Rank | Postcode | Transport | Crime | Education | Air Poll. | Livability |
 |------|----------|-----------|-------|-----------|-----------|------------|
@@ -76,7 +76,7 @@ NW10 tops the index despite poor education (0.087) because its perfect transport
 
 For crime and air pollution, lower values are better (inverted in the formula). For transport and education, higher is better. Scores range from 0.230 to 0.614 because no postcode in London is flawless or completely deficient.
 
-## 🛠️ Tech Stack
+## Tech Stack
 
 | Layer | Tools |
 |-------|-------|
@@ -85,7 +85,7 @@ For crime and air pollution, lower values are better (inverted in the formula). 
 | **Data processing** | postcodes.io API (geocoding), custom JS scripts |
 | **Infrastructure** | DigitalOcean VPS, Ubuntu 20.04, GoDaddy domain |
 
-## ⚙️ Installation
+## Installation
 
 1. **Clone the repository:**
 
@@ -114,7 +114,7 @@ npx vite
 
 The app serves at `http://localhost:5173` by default.
 
-## 📁 Repository Structure
+## Repository Structure
 
 ```
 livability-index/
@@ -130,7 +130,7 @@ livability-index/
 └── package.json
 ```
 
-## 🔮 Future Work
+## Future Work
 
 - **Crime prediction with GNNs** -- the crime factor in this index led directly to my Master's thesis, [The Predictability of Crime in London](https://github.com/theodpozzo/london-crime-gnn). That project builds on the same postcode-level crime data used here but applies Graph Neural Networks (GCN, GAT, GraphSAGE, GIN) to predict crime dynamics across a custom London Postcode Network built in PyTorch Geometric.
 - **Geographic expansion** beyond London postcodes to the rest of the UK or other major cities.
@@ -139,14 +139,14 @@ livability-index/
 - **Mobile responsiveness** for the CSS layout (currently optimised for laptop screens).
 - **Additional factors** like healthcare access, green space, or housing affordability.
 
-## 📄 Dissertation
+## Dissertation
 
 The full BSc dissertation is available in this repository. It covers the literature review, methodology, index development, data visualisation design, evaluation against the Indices of Deprivation, and limitations of composite indices as a measurement tool.
 
-## 📝 License
+## License
 
 This project was developed as part of a BSc Computer Science degree at the University of Exeter. The code is open source and available under the MIT License.
 
-## 🙏 Acknowledgements
+## Acknowledgements
 
 Built with open data from [Police UK](https://data.police.uk/), [Transport for London](https://tfl.gov.uk/), the [London Atmospheric Emissions Inventory](https://data.london.gov.uk/dataset/london-atmospheric-emissions-inventory--laei--2019), [Ofsted](https://www.gov.uk/government/organisations/ofsted), and [ONS](https://www.nomisweb.co.uk/). Map powered by [OpenLayers](https://openlayers.org/) and [OpenStreetMap](https://www.openstreetmap.org/).
